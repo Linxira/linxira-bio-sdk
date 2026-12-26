@@ -66,7 +66,7 @@ desc: "上一批数字跑在 CPython 3.14 上，而锁写的是 3.12——那两
 也就是说：**那两个 pin 在 3.14 上不存在可安装的轮子**，上一批的 `1.88 / 2.5.4` 并不是"装错了"，
 而是 Python 3.14 当时唯一能装到的版本。真正的错误是**让锁与主机差了两代解释器**，再把结果描述成
 "环境没有对齐"。这条更正连同可复现的命令记在更正台账里（
-[corrections-log.md](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/docs/outreach/corrections-log.md)）。
+[corrections-log.md](https://github.com/Linxira/linxira-bio-sdk/blob/main/docs/outreach/corrections-log.md)）。
 
 ## 3. 重跑改了什么
 
@@ -74,7 +74,7 @@ desc: "上一批数字跑在 CPython 3.14 上，而锁写的是 3.12——那两
 
 1. **装回锁声明的解释器**：用 `uv` 在用户目录安装 CPython 3.12（不动系统包），
    再用 `uv pip install --require-hashes -r <lock>` 把锁装进它建的虚拟环境。
-2. **门禁先过再测**：既有的锁/环境门禁脚本（[verify-lock-env.py](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/scripts/benchmark/analysis/verify-lock-env.py)）在测量前逐项比对 lock 与已安装发行版，
+2. **门禁先过再测**：既有的锁/环境门禁脚本（[verify-lock-env.py](https://github.com/Linxira/linxira-bio-sdk/blob/main/scripts/benchmark/analysis/verify-lock-env.py)）在测量前逐项比对 lock 与已安装发行版，
    本窗四项（biopython / numpy / pyfastx / pytrf）全部 `match`，任一项不符则各阶段脚本拒绝测量。
 3. **每个数字自带代码标签**：构建期把分支、提交与 `git describe --tags --always --dirty` 烘进二进制，
    报告的环境块三项齐全；窗口另写 `code-label.txt` 记录分支、完整提交、describe、工作树是否干净、
@@ -85,10 +85,10 @@ desc: "上一批数字跑在 CPython 3.14 上，而锁写的是 3.12——那两
 5. **开跑前的空闲判据**：除"无 CI 作业"外，新增"无 >5% CPU 进程且无 aria2c"，
    并要求连续多次采样都为空闲（本窗因维护者明确要求尽快开跑，把连续采样数降为 1）。
 
-提交痕迹：标签机制 [`58b744a`](https://github.com/Linxira-OS/linxira-bio-sdk/commit/58b744a)（分支/提交/describe 烘入报告）、
-解释器更正与文档 [`60f2bb1`](https://github.com/Linxira-OS/linxira-bio-sdk/commit/60f2bb1)、
-阶段失败标记 [`6c0c279`](https://github.com/Linxira-OS/linxira-bio-sdk/commit/6c0c279)、
-空闲判据 [`f3b9f17`](https://github.com/Linxira-OS/linxira-bio-sdk/commit/f3b9f17)。
+提交痕迹：标签机制 [`58b744a`](https://github.com/Linxira/linxira-bio-sdk/commit/58b744a)（分支/提交/describe 烘入报告）、
+解释器更正与文档 [`60f2bb1`](https://github.com/Linxira/linxira-bio-sdk/commit/60f2bb1)、
+阶段失败标记 [`6c0c279`](https://github.com/Linxira/linxira-bio-sdk/commit/6c0c279)、
+空闲判据 [`f3b9f17`](https://github.com/Linxira/linxira-bio-sdk/commit/f3b9f17)。
 
 ## 4. 数据与方法
 
@@ -307,8 +307,8 @@ scikit-learn 返回 39 个，两个臂的实现也不相同——**这两个倍�
 
 等价性证据：真实输入上的统计 JSON **逐字节不变**；`cargo test --workspace` 全绿；新增测试钉住大小写
 折叠、行内空白与间隔符的计数规则。台账与一条命令可复现的探针：
-[`docs/engine-evals/sequence-stats-branch-cost-2026-10-14.md`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/docs/engine-evals/sequence-stats-branch-cost-2026-10-14.md)、
-[`scripts/benchmark/analysis/profile-sequence-scan.rs`](https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/scripts/benchmark/analysis/profile-sequence-scan.rs)。
+[`docs/engine-evals/sequence-stats-branch-cost-2026-10-14.md`](https://github.com/Linxira/linxira-bio-sdk/blob/main/docs/engine-evals/sequence-stats-branch-cost-2026-10-14.md)、
+[`scripts/benchmark/analysis/profile-sequence-scan.rs`](https://github.com/Linxira/linxira-bio-sdk/blob/main/scripts/benchmark/analysis/profile-sequence-scan.rs)。
 
 **口径**：上表三个数——"改正后"的两个，以及"改正前"的 0.66 s——都是**探针读数**（一次会话），不是窗口
 读数；归档里 `sequence.stats` 的窗口读数是 810 ms。新窗口跑完后才会进入归档，在那之前本篇只把它们当作
@@ -348,10 +348,10 @@ Silesia 语料）为 0.47× 与 0.69×。`openssl speed sha256` 8 KiB 为 1748 M
   wall_ms / 峰值 RSS 已记录，并断言环境与 hash 锁一致。
 - **复现不了就说**：仓库提供 issue 模板（"我复现不了 X"），失败报告与成功报告同样被欢迎。
 - **本窗的可核入口**：窗口脚本与描述文件在
-  [`scripts/benchmark/windows/2026-10-13`](https://github.com/Linxira-OS/linxira-bio-sdk/tree/main/scripts/benchmark/windows/2026-10-13)，
+  [`scripts/benchmark/windows/2026-10-13`](https://github.com/Linxira/linxira-bio-sdk/tree/main/scripts/benchmark/windows/2026-10-13)，
   归档（summary、统计表、双语图、图数一致性检查）落在
-  [`benchmark-results/2026-10-13`](https://github.com/Linxira-OS/linxira-bio-sdk/tree/main/benchmark-results/2026-10-13)，
-  锁文件在 [`workflows/org.linxira.benchmark-python`](https://github.com/Linxira-OS/linxira-bio-sdk/tree/main/workflows/org.linxira.benchmark-python)。
+  [`benchmark-results/2026-10-13`](https://github.com/Linxira/linxira-bio-sdk/tree/main/benchmark-results/2026-10-13)，
+  锁文件在 [`workflows/org.linxira.benchmark-python`](https://github.com/Linxira/linxira-bio-sdk/tree/main/workflows/org.linxira.benchmark-python)。
 
 ## 11. 版本与声明
 
@@ -362,7 +362,7 @@ Silesia 语料）为 0.47× 与 0.69×。`openssl speed sha256` 8 KiB 为 1748 M
   流水线两次哈希，改正并实测（0.66 → 0.14 s、810 → 280 ms，探针级），同时把"先拆相再解释"写成测量纪律。
 - **前一篇与本次更正**：前一篇《三语言生物信息实现的三端重复基准》的结论在**锁声明的环境下**
   有一处需要更新——`sequence.stats` 由"可分辨但不实质"变为实质差距。前一篇的镜像与本次更正同仓可查（
-  [镜像目录](https://github.com/Linxira-OS/linxira-bio-sdk/tree/main/benchmark-results/2026-10-11/blog-mirror)）。
+  [镜像目录](https://github.com/Linxira/linxira-bio-sdk/tree/main/benchmark-results/2026-10-11/blog-mirror)）。
 - **我们尚未发布任何 release**：在仓库公开满 6 个月之前不做发布型动作（版本号、包索引、论文投稿）。
   理由写在计划文档里：更正率仍然高，冻结版本号等于冻结还在被更正的声明。
 - **测量口径**：所有数字均为本机、本输入、本协议下的结果；跨机比值不成立；每个数字都能回到
@@ -370,4 +370,4 @@ Silesia 语料）为 0.47× 与 0.69×。`openssl speed sha256` 8 KiB 为 1748 M
 
 ---
 
-*Linxira-OS · AGPL-3.0-or-later（代码）· 本文 CC-BY-4.0 · <https://github.com/Linxira-OS/linxira-bio-sdk>*
+*Linxira-OS · AGPL-3.0-or-later（代码）· 本文 CC-BY-4.0 · <https://github.com/Linxira/linxira-bio-sdk>*

@@ -17,7 +17,7 @@ six months plus community evidence, and both point at the same date. Nothing abo
 needs to wait; only the *release-shaped acts* do.
 
 **Exception recorded 2026-10-28.** `v1.1.4` was tagged and published as a *technical* release
-solely to exercise the `Linxira-OS/packages` auto-sync chain (release → dispatch → bump PR).
+solely to exercise the `Linxira/packages` auto-sync chain (release → dispatch → bump PR).
 It is not announced as a product release, not published to crates.io, and does not move the
 JOSS floor; the 2027-01-21 boundary still applies to anything that reads as "we are shipping".
 

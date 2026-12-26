@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/schemas/benchmark-summary.schema.json",
+  "$id": "https://github.com/Linxira/linxira-bio-sdk/blob/main/schemas/benchmark-summary.schema.json",
   "title": "Benchmark run summary",
   "description": "Unified archival contract for every benchmark-results/<date>/summary.json. Each run must carry a unique report id, a one-line purpose, machine-checkable data-source provenance, and the full environment disclosure so numbers from different machines can never be silently mixed.",
   "type": "object",

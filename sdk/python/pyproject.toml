@@ -16,9 +16,9 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/Linxira-OS/linxira-bio-sdk"
-Repository = "https://github.com/Linxira-OS/linxira-bio-sdk"
-Issues = "https://github.com/Linxira-OS/linxira-bio-sdk/issues"
+Homepage = "https://github.com/Linxira/linxira-bio-sdk"
+Repository = "https://github.com/Linxira/linxira-bio-sdk"
+Issues = "https://github.com/Linxira/linxira-bio-sdk/issues"
 
 [build-system]
 requires = ["setuptools>=77"]

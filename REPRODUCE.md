@@ -5,7 +5,7 @@ It covers the archived window **`bench-20261011-001`** (the 2026-10-11 three-lan
 measurement: 8 capabilities × 3 backends, N=10 timed repeats each).
 
 If something here does not reproduce, that is the interesting case — please open an issue at
-<https://github.com/Linxira-OS/linxira-bio-sdk/issues> with the command you ran, your
+<https://github.com/Linxira/linxira-bio-sdk/issues> with the command you ran, your
 environment, and the expected-vs-actual numbers. We treat a failed reproduction as a defect in
 this repository, not as user error.
 
@@ -21,7 +21,7 @@ this repository, not as user error.
 ## 1. Five-minute check (measured: 289 s, inputs only)
 
 ```bash
-git clone https://github.com/Linxira-OS/linxira-bio-sdk && cd linxira-bio-sdk
+git clone https://github.com/Linxira/linxira-bio-sdk && cd linxira-bio-sdk
 bash scripts/benchmark/reproduce.sh --smoke
 ```
 

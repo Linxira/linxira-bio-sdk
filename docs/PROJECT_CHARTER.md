@@ -35,7 +35,7 @@ second copy of the executable skill bodies.
 | --- | --- | --- |
 | `GPTomics/bioSkills` | Primary methods and examples | Adapt only with MIT provenance and scientific review |
 | `BioTender-max/awesome-bio-agent-skills` | Broad discovery index | Resolve each nested source and license before adaptation |
-| `Linxira-OS/linxira-skills` | General skill platform and extension knowledge | Reuse routing and policy; do not duplicate its installer |
+| `Linxira/linxira-skills` | General skill platform and extension knowledge | Reuse routing and policy; do not duplicate its installer |
 
 ## Non-Goals
 

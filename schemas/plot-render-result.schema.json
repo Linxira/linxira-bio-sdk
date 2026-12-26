@@ -159,6 +159,6 @@
       }
     }
   },
-  "$id": "https://github.com/Linxira-OS/linxira-bio-sdk/blob/main/schemas/plot-render-result.schema.json",
+  "$id": "https://github.com/Linxira/linxira-bio-sdk/blob/main/schemas/plot-render-result.schema.json",
   "description": "Result contract shared by every plot.render.v1 backend pack (matplotlib, ggplot2): artifact metadata, per-spec provenance hash, and the cross-backend data summary used for data-consistency assertions."
 }

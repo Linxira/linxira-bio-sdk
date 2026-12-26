@@ -58,7 +58,7 @@ host driver supports CUDA 13.2+).
 
 ## T0 — setup (<= 15 min)
 
-    git clone https://github.com/Linxira-OS/linxira-bio-sdk.git
+    git clone https://github.com/Linxira/linxira-bio-sdk.git
     cd linxira-bio-sdk
     cargo build --release -p linxira-bio-cli          # in engine/
     ./target/release/linxira-bio doctor --json        # sanity

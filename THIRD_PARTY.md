@@ -15,7 +15,7 @@ are technically convenient.
 | --- | --- | --- |
 | `GPTomics/bioSkills` | MIT | Primary method and example review source |
 | `BioTender-max/awesome-bio-agent-skills` | Collection index; nested terms vary | Discovery and classification source |
-| `Linxira-OS/linxira-skills` | MIT | General skill platform and policy reference |
+| `Linxira/linxira-skills` | MIT | General skill platform and policy reference |
 
 ## Initial Runtime Components
 

@@ -134,7 +134,7 @@ for row in rows:
           f"{row['verdict']}")
 PY
   say "  Expected mismatches are the interesting part: report them at"
-  say "  https://github.com/Linxira-OS/linxira-bio-sdk/issues with the reproduction command and your environment."
+  say "  https://github.com/Linxira/linxira-bio-sdk/issues with the reproduction command and your environment."
 fi
 
 say ""

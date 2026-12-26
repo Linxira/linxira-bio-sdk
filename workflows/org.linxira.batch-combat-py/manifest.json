@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "publisher": {
     "name": "Linxira OS",
-    "url": "https://github.com/Linxira-OS"
+    "url": "https://github.com/Linxira"
   },
   "license": "AGPL-3.0-or-later",
-  "homepage": "https://github.com/Linxira-OS/linxira-bio-sdk",
+  "homepage": "https://github.com/Linxira/linxira-bio-sdk",
   "entrypoint": {
     "path": "src/run_combat.py",
     "arguments": [
